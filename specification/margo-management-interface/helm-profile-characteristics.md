@@ -1,6 +1,6 @@
 # Helm Profile Characteristics
 
-The following [Profile](https://docs.margo.org/specification/margo-management-interface/) characteristics apply to workload targets supporting the Helm deployment technology. Workload targets supporting the Helm deployment technology MUST report the applicable characteristics as defined below in the profile.
+The following [Profile](https://docs.margo.org/specification/margo-management-interface/profiles) characteristics apply to workload targets supporting the Helm deployment technology. Workload targets supporting the Helm deployment technology MUST report the applicable characteristics as defined below in the profile.
 
 ## Helm Deployment Technology Support
 

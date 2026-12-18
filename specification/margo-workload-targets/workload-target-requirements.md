@@ -1,6 +1,6 @@
 # Workload Target Requirements Supplemental Material
 
-The following content supplements the [Device Requirements](https://docs.margo.org/specification/margo-devices/device-requirements) documentation in the core specification with requirements clarifications specific to workload targets supporting the Helm deployment technology.
+The following content supplements the [Workload Targets Requirements](https://docs.margo.org/specification/workload-targets/workload-target-requirements) documentation in the core specification with requirements clarifications specific to workload targets supporting the Helm deployment technology.
 
 Workload targets supporting the Helm deployment technology MUST provide the following additional components:
 
