@@ -10,6 +10,10 @@ The following defines how certain properties in the Application Description file
 - The `component.properties.wait` indicates the workload target MUST wait until the component is deployed before moving to the next component.
 - The `parameter.targets[].pointer` MUST use the dot notation for matching elements in the Helm chart's `values.yaml` file. This follows the same naming convention used with the --set command-line argument with the Helm install command.
 
+Before deploying a Helm component, the WFM Client MUST resolve device-sourced parameters according to the core [Application Description](https://docs.margo.org/specification/applications/application-description) and [Desired State](https://docs.margo.org/specification/margo-management-interface/desired-state) specifications. For each resolved parameter, the client MUST supply the concrete value to the specified chart using the target `pointer` as the Helm values path. The client MUST NOT pass a `valueFrom` reference itself as a chart value.
+
+When an optional device key is missing and has no fallback, the client MUST NOT supply an override for that parameter or reuse a previous deployment's value; the packaged chart value applies. When a required device key is missing and has no fallback, or when the source returns an invalid value or an unexpected type, the client MUST report the deployment as failed before deploying the chart. An explicitly resolved empty value is not a missing value.
+
 ## Example Application Description
 
 ```yaml
@@ -92,6 +96,14 @@ deploymentProfiles:
                   operator: In
                   values: ["ethernet", "bluetooth"]
 parameters:
+  storageClass:
+    valueFrom:
+      device:
+        key: margo.cluster.storageClass
+        required: false
+    targets:
+      - pointer: persistence.storageClassName
+        components: ["digitron-orchestrator"]
   idpName:
     value: "test"
     targets:
@@ -226,3 +238,14 @@ configuration:
       minValue: 16384
       allowEmpty: false
 ```
+
+### Device-sourced parameter example
+
+The `storageClass` parameter above can override this chart's packaged `values.yaml`:
+
+```yaml
+persistence:
+  storageClassName: standard
+```
+
+If the target resolves `margo.cluster.storageClass` to `edge-fast-local`, the WFM Client supplies `persistence.storageClassName: edge-fast-local` as an override. If the optional key is missing and has no fallback, the client supplies no override for that path, so `standard` applies. The implementation MUST ensure an upgrade does not retain a previous override for the omitted path. This does not require `helm install`, `--set`, or a particular chart-rendering method.
