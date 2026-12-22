@@ -18,3 +18,7 @@ This specification does not dictate how workload targets deploy workloads packag
 **Feedback Wanted:** We are looking for feedback on supporting this function. If you are using a deployment method that does not support passing the list of Kubernetes APIs out of band, please let us know.
 
 If a device vendor chooses a deployment approach that does not interact with the Kubernetes API, the list of Kubernetes APIs available in the cluster MUST be provided out-of-band. This is supported by a variety of tooling such as the Helm GO SDK, `helm template` command, Kustomization, and ArgoCD.
+
+## Device-sourced application parameters
+
+A Workload Target supporting device-sourced application parameters MUST make the selected target's local install context available to its WFM Client as specified in the core [Workload Target Requirements](https://docs.margo.org/specification/workload-targets/workload-target-requirements#device-sourced-application-parameters). The client MUST resolve and validate applicable device-sourced parameters before invoking the deployment provider, whether the provider interacts with the Kubernetes API or renders templates. Both deployment approaches MUST receive the same resolved values and obey the same omission and failure rules. The client MUST NOT log resolved values.
